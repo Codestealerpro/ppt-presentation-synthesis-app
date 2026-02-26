@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Project involves a PowerPoint export tool with preview functionality. Currently fixing an issue where pink/red chevron arrow icons used as bullet point markers are visible in preview but not in the exported PPT file.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Chevron arrow icons (›) used as bullet point markers appear in preview but are missing in exported PowerPoint files"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-in-the-powerpoint-export-logic-exportservice-ts-ensure-that-the-pink-red-chevron-arrow-markers-shown-before-each-bullet-point-in-the-slide-preview-are-explicitly-rendered-as-text-characters-in-the-exported-pptx-file-each-bullet-list-item-should-be-prefixed-with-the-character-unicode-u-203a-styled-in-the-accent-primary-color-pink-red-to-match-the-preview-so-the-exported-ppt-visually-matches-what-the-user-sees-in-the-preview",
+      "title": "In the PowerPoint export logic (exportService.ts), ensure that the pink/red chevron arrow markers (›) shown before each bullet point in the slide preview are explicitly rendered as text characters in the exported .pptx file. Each bullet list item should be prefixed with the '›' character (Unicode U+203A) styled in the accent/primary color (pink/red) to match the preview, so the exported PPT visually matches what the user sees in the preview.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [],
+  "gameProjectType": "none",
+  "projectName": "Fix chevron bullet markers missing in exported PowerPoint",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

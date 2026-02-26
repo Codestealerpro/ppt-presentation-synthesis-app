@@ -1,0 +1,23 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T09:04:36.449Z",
+  "summary": "The diff shows that exportService.ts was updated to replace native PptxGenJS bullet markers with explicit two-part text runs using the '›' chevron character (U+203A) colored in the template's accent color, followed by the body text. This directly addresses REQ-1. The file summary confirms the implementation matches the requirement. One hallucinated feature was identified involving additional marker characters not requested in the build spec.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Use of '★' for key-takeaways and '+'/'-' for pros/cons as styled text markers in the export",
+      "reason": "REQ-1 only requests fixing the '›' chevron bullet markers. The addition of '★' for key-takeaways and '+'/'-' for pros/cons markers was not requested in the build request and falls outside the stated scope.",
+      "evidence": [
+        "frontend-file-summaries.txt",
+        "frontend/src/services/exportService.ts"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/services/exportService.ts",
+    "project_state.json"
+  ]
+}

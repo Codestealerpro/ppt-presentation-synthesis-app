@@ -1,0 +1,25 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-in-the-powerpoint-export-logic-exportservice-ts-ensure-that-the-pink-red-chevron-arrow-markers-shown-before-each-bullet-point-in-the-slide-preview-are-explicitly-rendered-as-text-characters-in-the-exported-pptx-file-each-bullet-list-item-should-be-prefixed-with-the-character-unicode-u-203a-styled-in-the-accent-primary-color-pink-red-to-match-the-preview-so-the-exported-ppt-visually-matches-what-the-user-sees-in-the-preview",
+      "featureTitle": "In the PowerPoint export logic (exportService.ts), ensure that the pink/red chevron arrow markers (›) shown before each bullet point in the slide preview are explicitly rendered as text characters in the exported .pptx file. Each bullet list item should be prefixed with the '›' character (Unicode U+203A) styled in the accent/primary color (pink/red) to match the preview, so the exported PPT visually matches what the user sees in the preview.",
+      "files": [
+        "frontend/src/services/exportService.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

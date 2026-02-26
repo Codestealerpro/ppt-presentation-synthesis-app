@@ -1,0 +1,24 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix chevron bullet markers missing in exported PowerPoint",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Ensure pink/red chevron arrow markers (›) are explicitly rendered in exported .pptx files to match the slide preview",
+      "acceptanceCriteria": [
+        "Each bullet point list item in the exported .pptx file is prefixed with a '›' character",
+        "The '›' character in the exported PPT is colored in the template's accent/primary color (pink/red) matching the preview",
+        "The chevron markers appear consistently on all slides that contain bulleted lists",
+        "The preview and the exported PPT visually match with respect to the bullet markers"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/exportService.ts",
+          "operation": "modify",
+          "description": "Modify the PPTX export logic to explicitly prefix each bullet list item with the '›' character (Unicode U+203A) styled in the template's accent/primary color. Review the current PptxGenJS text rendering for bullet points and ensure the chevron is added as a formatted text run before each bullet item, matching the preview rendering in SlideRenderer.tsx. The chevron should inherit the template's accent color from the template configuration to maintain visual consistency with the preview."
+        }
+      ]
+    }
+  ]
+}
