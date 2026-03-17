@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark glassmorphism theme */
+    --background: 0.08 0.015 260;
+    --foreground: 0.95 0.01 240;
+
+    --card: 0.12 0.015 260;
+    --card-foreground: 0.95 0.01 240;
+
+    --popover: 0.14 0.015 260;
+    --popover-foreground: 0.95 0.01 240;
+
+    /* Vivid violet primary */
+    --primary: 0.6 0.22 290;
+    --primary-foreground: 1 0 0;
+
+    /* Purple secondary */
+    --secondary: 0.2 0.04 290;
+    --secondary-foreground: 0.85 0.06 290;
+
+    --muted: 0.18 0.02 260;
+    --muted-foreground: 0.55 0.02 240;
+
+    /* Teal accent */
+    --accent: 0.58 0.14 195;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.25 0.02 260;
+    --input: 0.2 0.02 260;
+    --ring: 0.6 0.22 290;
+
+    --chart-1: 0.6 0.22 290;
+    --chart-2: 0.58 0.14 195;
+    --chart-3: 0.65 0.2 340;
+    --chart-4: 0.65 0.18 60;
+    --chart-5: 0.62 0.16 150;
+
+    --sidebar: 0.12 0.015 260;
+    --sidebar-foreground: 0.95 0.01 240;
+    --sidebar-primary: 0.6 0.22 290;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.2 0.04 290;
+    --sidebar-accent-foreground: 0.85 0.06 290;
+    --sidebar-border: 0.25 0.02 260;
+    --sidebar-ring: 0.6 0.22 290;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    background-color: #0a0a14;
+    color: #f8fafc;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Syne", sans-serif;
+  }
+
+  /* Force dark theme on native form elements to prevent browser-default white backgrounds */
+  input,
+  textarea,
+  select {
+    background-color: #1a1a2e;
+    color: #f8fafc;
+    color-scheme: dark;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+    opacity: 1;
+  }
+
+  select option {
+    background-color: #1a1a2e;
+    color: #f8fafc;
+  }
+
+  /* Override browser autofill yellow background */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #1a1a2e inset !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #f8fafc;
+  }
+}
+
+@layer utilities {
+  .font-syne {
+    font-family: "Syne", sans-serif;
+  }
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+  .font-playfair {
+    font-family: "Playfair Display", serif;
+  }
+
+  /* Dark glassmorphism utilities */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Gradient text */
+  .gradient-text-violet-pink {
+    background: linear-gradient(135deg, #a5b4fc, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-teal-violet {
+    background: linear-gradient(135deg, #6ee7b7, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-violet-pink {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+  }
+
+  .gradient-teal-violet {
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+  }
+
+  /* Card hover */
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+  }
+
+  /* Animations */
+  .slide-fade-in {
+    animation: slideFadeIn 0.5s ease forwards;
+  }
+
+  @keyframes slideFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+
+  @keyframes floatSlow {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .spin-slow {
+    animation: spin 1.5s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .pulse-dot {
+    animation: pulseDot 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
